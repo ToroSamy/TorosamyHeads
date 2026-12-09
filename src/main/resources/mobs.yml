@@ -1,0 +1,372 @@
+悦灵:
+  drop-rate: 0.002
+  texture: "40e1c7064af7dee68677efaa95f6e6e01430b006dd91638ea2a61849254488ec"
+  entity-type: ALLAY
+犰狳:
+  drop-rate: 0.002
+  texture: "c9c1e96ce985725e22ed6ccf0f4c4810c729a2538b97bda06faeb3b92799c878"
+  entity-type: ARMADILLO
+盔甲架:
+  drop-rate: 0.0
+  texture: "26436f5791c0e659471a49a91f836c9fd309c28b083264bd92ba5e9bd3a768b8"
+  entity-type: ARMOR_STAND
+美西螈:
+  drop-rate: 0.002
+  texture: "e8a8a2d7ccf0c3746e23ab5491070e0923f05b235f9a2f5d53d384353853bddc"
+  entity-type: AXOLOTL
+蝙蝠:
+  drop-rate: 0.005
+  texture: "fb2d777922fee86588938e3193cf3f454ccf889fd31172b4f8c15be49f43388"
+  entity-type: BAT
+蜜蜂:
+  drop-rate: 0.002
+  texture: "59ac16f296b461d05ea0785d477033e527358b4f30c266aa02f020157ffca736"
+  entity-type: BEE
+烈焰人:
+  drop-rate: 0.002
+  texture: "f30c14d1aadffe8d92f9bd8f938e220a15321ec5f39343d5f61e670aa7958631"
+  entity-type: BLAZE
+沼泽骷髅:
+  drop-rate: 0.002
+  texture: "a3b9003ba2d05562c75119b8a62185c67130e9282f7acbac4bc2824c21eb95d9"
+  entity-type: BOGGED
+旋风人:
+  drop-rate: 0.002
+  texture: "cd6e602f76f80c0657b5aed64e267eeea702b31e6dae86346c8506f2535ced02"
+  entity-type: BREEZE
+骆驼:
+  drop-rate: 0.002
+  texture: "a1091ce6e559c26be77ee60456b62122990f9519f514b11df3564149c2729d05"
+  entity-type: CAMEL
+骆驼尸壳:
+  drop-rate: 0.002
+  texture: "3bd7a92a6f67b7500d16c4e12f28058ec2859311556ba03be2d1f581170f2db6"
+  entity-type: CAMEL_HUSK
+猫:
+  drop-rate: 0.002
+  texture: "45f47cd820b1974da66cdf90beb79820eca9f4cbe021b1783a30b75025d1"
+  entity-type: CAT
+洞穴蜘蛛:
+  drop-rate: 0.002
+  texture: "41645dfd77d09923107b3496e94eeb5c30329f97efc96ed76e226e98224"
+  entity-type: CAVE_SPIDER
+鸡:
+  drop-rate: 0.002
+  texture: "1638469a599ceef7207537603248a9ab11ff591fd378bea4735b346a7fae893"
+  entity-type: CHICKEN
+鳕鱼:
+  drop-rate: 0.002
+  texture: "7892d7dd6aadf35f86da27fb63da4edda211df96d2829f691462a4fb1cab0"
+  entity-type: COD
+铜傀儡:
+  drop-rate: 0.002
+  texture: "99e24e94dbe42e230d83293a77d61ff7101a8c68ab68bbc6a93f9630fb2fdb4"
+  entity-type: COPPER_GOLEM
+牛:
+  drop-rate: 0.002
+  texture: "5d6c6eda942f7f5f71c3161c7306f4aed307d82895f9d2b07ab4525718edc5"
+  entity-type: COW
+嘎枝:
+  drop-rate: 0.002
+  texture: "a575bac234cf86b124d3cc870bd6b737d27679673a616faf2e996f9949c6153f"
+  entity-type: CREAKING
+苦力怕:
+  drop-rate: 0.005
+  texture: "f4254838c33ea227ffca223dddaabfe0b0215f70da649e944477f44370ca6952"
+  entity-type: CREEPER
+海豚:
+  drop-rate: 0.002
+  texture: "8e9688b950d880b55b7aa2cfcd76e5a0fa94aac6d16f78e833f7443ea29fed3"
+  entity-type: DOLPHIN
+驴:
+  drop-rate: 0.002
+  texture: "63a976c047f412ebc5cb197131ebef30c004c0faf49d8dd4105fca1207edaff3"
+  entity-type: DONKEY
+溺尸:
+  drop-rate: 0.002
+  texture: "c3f7ccf61dbc3f9fe9a6333cde0c0e14399eb2eea71d34cf223b3ace22051"
+  entity-type: DROWNED
+远古守卫者:
+  drop-rate: 0.030
+  texture: "1c797482a14bfcb877257cb2cff1b6e6a8b8413336ffb4c29a6139278b436b"
+  entity-type: ELDER_GUARDIAN
+末影龙:
+  drop-rate: 0.05
+  texture: "74ecc040785e54663e855ef0486da72154d69bb4b7424b7381ccf95b095a"
+  entity-type: ENDER_DRAGON
+末影人:
+  drop-rate: 0.002
+  texture: "7a59bb0a7a32965b3d90d8eafa899d1835f424509eadd4e6b709ada50b9cf"
+  entity-type: ENDERMAN
+末影螨:
+  drop-rate: 0.005
+  texture: "5bc7b9d36fb92b6bf292be73d32c6c5b0ecc25b44323a541fae1f1e67e393a3e"
+  entity-type: ENDERMITE
+唤魔者:
+  drop-rate: 0.005
+  texture: "3433322e2ccbd9c55ef41d96f38dbc666c803045b24391ac9391dccad7cd"
+  entity-type: EVOKER
+狐狸:
+  drop-rate: 0.002
+  texture: "16db7d507389a14bbec39de6922165b32d43657bcb6aaf4b5182825b22b4"
+  entity-type: FOX
+青蛙:
+  drop-rate: 0.002
+  texture: "c283412169d1dbd15032c11c5a225cd11be3875d612dad818d1d6fccfcb9bfa"
+  entity-type: FROG
+恶魂:
+  drop-rate: 0.005
+  texture: "8b6a72138d69fbbd2fea3fa251cabd87152e4f1c97e5f986bf685571db3cc0"
+  entity-type: GHAST
+巨人:
+  drop-rate: 0.0
+  texture: "c09e16bccd9a4822fa75416ae38a7a98786e219dda679c5b127e3a2efcfc"
+  entity-type: GIANT
+发光鱿鱼:
+  drop-rate: 0.002
+  texture: "2ecd0b5eb6b384db076d8446065202959dddff0161e0d723b3df0cc586d16bbd"
+  entity-type: GLOW_SQUID
+山羊:
+  drop-rate: 0.002
+  texture: "957607099d06b7a8b1327093cd0a488be7c9f50b6121b22151271b59170f3c21"
+  entity-type: GOAT
+守卫者:
+  drop-rate: 0.025
+  texture: "a0bf34a71e7715b6ba52d5dd1bae5cb85f773dc9b0d457b4bfc5f9dd3cc7c94"
+  entity-type: GUARDIAN
+快乐恶魂:
+  drop-rate: 0.002
+  texture: "a1a36cb93d01675c4622dd5c8d872110911ec12c372e89afa8ba03862867f6fb"
+  entity-type: HAPPY_GHAST
+疣猪兽:
+  drop-rate: 0.002
+  texture: "9bb9bc0f01dbd762a08d9e77c08069ed7c95364aa30ca1072208561b730e8d75"
+  entity-type: HOGLIN
+马:
+  drop-rate: 0.002
+  texture: "7bb4b288991efb8ca0743beccef31258b31d39f24951efb1c9c18a417ba48f9"
+  entity-type: HORSE
+尸壳:
+  drop-rate: 0.002
+  texture: "d674c63c8db5f4ca628d69a3b1f8a36e29d8fd775e1a6bdb6cabb4be4db121"
+  entity-type: HUSK
+幻术师:
+  drop-rate: 0.005
+  texture: "512512e7d016a2343a7bff1a4cd15357ab851579f1389bd4e3a24cbeb88b"
+  entity-type: ILLUSIONER
+铁傀儡:
+  drop-rate: 0.005
+  texture: "89091d79ea0f59ef7ef94d7bba6e5f17f2f7d4572c44f90f76c4819a714"
+  entity-type: IRON_GOLEM
+羊驼:
+  drop-rate: 0.008
+  texture: "c2b1ecff77ffe3b503c30a548eb23a1a08fa26fd67cdff389855d74921368"
+  entity-type: LLAMA
+岩浆怪:
+  drop-rate: 0.001
+  texture: "38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429"
+  entity-type: MAGMA_CUBE
+人偶:
+  drop-rate: 0.002
+  texture: "b93a9c9b6846310bd746b248974d837e1539bfd92d57d14aaa8518b4f83e9941"
+  entity-type: MANNEQUIN
+哞菇:
+  drop-rate: 0.002
+  texture: "d0bc61b9757a7b83e03cd2507a2157913c2cf016e7c096a4d6cf1fe1b8db"
+  entity-type: MOOSHROOM
+骡:
+  drop-rate: 0.002
+  texture: "a0486a742e7dda0bae61ce2f55fa13527f1c3b334c57c034bb4cf132fb5f5f"
+  entity-type: MULE
+鹦鹉螺:
+  drop-rate: 0.002
+  texture: "b53d63eb175b00fb35285f4330d0be68a0713db94e00e6fdd85832d41e3a08b"
+  entity-type: NAUTILUS
+豹猫:
+  drop-rate: 0.005
+  texture: "5657cd5c2989ff97570fec4ddcdc6926a68a3393250c1be1f0b114a1db1"
+  entity-type: OCELOT
+熊猫:
+  drop-rate: 0.002
+  texture: "dca096eea506301bea6d4b17ee1605625a6f5082c71f74a639cc940439f47166"
+  entity-type: PANDA
+焦骸:
+  drop-rate: 0.002
+  texture: "24aeceff5f26dd8413c5c03547c234ac03108d187af0b9cd834a8ce12598591c"
+  entity-type: PARCHED
+鹦鹉:
+  drop-rate: 0.008
+  texture: "2b94f236c4a642eb2bcdc3589b9c3c4a0b5bd5df9cd5d68f37f8c83f8e3f1"
+  entity-type: PARROT
+幻翼:
+  drop-rate: 0.001
+  texture: "746830da5f83a3aaed838a99156ad781a789cfcf13e25beef7f54a86e4fa4"
+  entity-type: PHANTOM
+猪:
+  drop-rate: 0.002
+  texture: "621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4"
+  entity-type: PIG
+猪灵:
+  drop-rate: 0.002
+  texture: "9f18107d275f1cb3a9f973e5928d5879fa40328ff3258054db6dd3e7c0ca6330"
+  entity-type: PIGLIN
+猪灵蛮兵:
+  drop-rate: 0.002
+  texture: "3e300e9027349c4907497438bac29e3a4c87a848c50b34c21242727b57f4e1cf"
+  entity-type: PIGLIN_BRUTE
+掠夺者:
+  drop-rate: 0.002
+  texture: "6deaec344ab095b48cead7527f7dee61b063ff791f76a8fa76642c8676e2173"
+  entity-type: PILLAGER
+# 玩家:
+#   drop-rate: 0.0
+#   texture: 114514
+#   entity-type: PLAYER
+北极熊:
+  drop-rate: 0.005
+  texture: "cd5d60a4d70ec136a658507ce82e3443cdaa3958d7fca3d9376517c7db4e695d"
+  entity-type: POLAR_BEAR
+河豚:
+  drop-rate: 0.002
+  texture: "17152876bc3a96dd2a2299245edb3beef647c8a56ac8853a687c3e7b5d8bb"
+  entity-type: PUFFERFISH
+兔子:
+  drop-rate: 0.002
+  texture: "7d1169b2694a6aba826360992365bcda5a10c89a3aa2b48c438531dd8685c3a7"
+  entity-type: RABBIT
+劫掠兽:
+  drop-rate: 0.005
+  texture: "3b62501cd1b87b37f628018210ec5400cb65a4d1aab74e6a3f7f62aa85db97ee"
+  entity-type: RAVAGER
+鲑鱼:
+  drop-rate: 0.002
+  texture: "8aeb21a25e46806ce8537fbd6668281cf176ceafe95af90e94a5fd84924878"
+  entity-type: SALMON
+羊:
+  drop-rate: 0.002
+  texture: "f31f9ccc6b3e32ecf13b8a11ac29cd33d18c95fc73db8a66c5d657ccb8be70"
+  entity-type: SHEEP
+潜影贝:
+  drop-rate: 0.002
+  texture: "b1d3534d21fe8499262de87affbeac4d25ffde35c8bdca069e61e1787ff2f"
+  entity-type: SHULKER
+蠹虫:
+  drop-rate: 0.005
+  texture: "da91dab8391af5fda54acd2c0b18fbd819b865e1a8f1d623813fa761e924540"
+  entity-type: SILVERFISH
+骷髅:
+  drop-rate: 0.002
+  texture: "301268e9c492da1f0d88271cb492a4b302395f515a7bbf77f4a20b95fc02eb2"
+  entity-type: SKELETON
+骷髅马:
+  drop-rate: 0.002
+  texture: "47effce35132c86ff72bcae77dfbb1d22587e94df3cbc2570ed17cf8973a"
+  entity-type: SKELETON_HORSE
+史莱姆:
+  drop-rate: 0.001
+  texture: "895aeec6b842ada8669f846d65bc49762597824ab944f22f45bf3bbb941abe6c"
+  entity-type: SLIME
+嗅探兽:
+  drop-rate: 0.002
+  texture: "43f3be09a7353eeae94d88320cb5b242de2f719c0e5c16a486327c605db1d463"
+  entity-type: SNIFFER
+雪傀儡:
+  drop-rate: 0.002
+  texture: "1fdfd1f7538c040258be7a91446da89ed845cc5ef728eb5e690543378fcf4"
+  entity-type: SNOW_GOLEM
+蜘蛛:
+  drop-rate: 0.002
+  texture: "cd541541daaff50896cd258bdbdd4cf80c3ba816735726078bfe393927e57f1"
+  entity-type: SPIDER
+鱿鱼:
+  drop-rate: 0.005
+  texture: "01433be242366af126da434b8735df1eb5b3cb2cede39145974e9c483607bac"
+  entity-type: SQUID
+流浪者:
+  drop-rate: 0.002
+  texture: "78ddf76e555dd5c4aa8a0a5fc584520cd63d489c253de969f7f22f85a9a2d56"
+  entity-type: STRAY
+炽足兽:
+  drop-rate: 0.002
+  texture: "18a9adf780ec7dd4625c9c0779052e6a15a451866623511e4c82e9655714b3c1"
+  entity-type: STRIDER
+硫磺方块:
+  drop-rate: 0.002
+  texture: "895aeec6b842ada8669f846d65bc49762597824ab944f22f45bf3bbb941abe6c"
+  entity-type: SULFUR_CUBE
+蝌蚪:
+  drop-rate: 0.002
+  texture: "c52a4d788a29542863ac1cb828d11211f6d123c6ec046098a65381e2c37c37e0"
+  entity-type: TADPOLE
+行商羊驼:
+  drop-rate: 0.005
+  texture: "e89a2eb17705fe7154ab041e5c76a08d41546a31ba20ea3060e3ec8edc10412c"
+  entity-type: TRADER_LLAMA
+热带鱼:
+  drop-rate: 0.002
+  texture: "40cd71fbbbbb66c7baf7881f415c64fa84f6504958a57ccdb8589252647ea"
+  entity-type: TROPICAL_FISH
+海龟:
+  drop-rate: 0.002
+  texture: "0a4050e7aacc4539202658fdc339dd182d7e322f9fbcc4d5f99b5718a"
+  entity-type: TURTLE
+恼鬼:
+  drop-rate: 0.004
+  texture: "c2ec5a516617ff1573cd2f9d5f3969f56d5575c4ff4efefabd2a18dc7ab98cd"
+  entity-type: VEX
+村民:
+  drop-rate: 0.002
+  texture: "41b830eb4082acec836bc835e40a11282bb51193315f91184337e8d3555583"
+  entity-type: VILLAGER
+卫道士:
+  drop-rate: 0.005
+  texture: "9e1cab382458e843ac4356e3e00e1d35c36f449fa1a84488ab2c6557b392d"
+  entity-type: VINDICATOR
+流浪商人:
+  drop-rate: 0.005
+  texture: "5f1379a82290d7abe1efaabbc70710ff2ec02dd34ade386bc00c930c461cf932"
+  entity-type: WANDERING_TRADER
+监守者:
+  drop-rate: 0.002
+  texture: "75b26ca8d2538f7f6df08c81f0adb83058016fb4193b9aa53fd04b412000afd2"
+  entity-type: WARDEN
+女巫:
+  drop-rate: 0.005
+  texture: "20e13d18474fc94ed55aeb7069566e4687d773dac16f4c3f8722fc95bf9f2dfa"
+  entity-type: WITCH
+凋灵:
+  drop-rate: 0.005
+  texture: "3e4f49535a276aacc4dc84133bfe81be5f2a4799a4c04d9a4ddb72d819ec2b2b"
+  entity-type: WITHER
+凋灵骷髅:
+  drop-rate: 0.025
+  texture: "7953b6c68448e7e6b6bf8fb273d7203acd8e1be19e81481ead51f45de59a8"
+  entity-type: WITHER_SKELETON
+狼:
+  drop-rate: 0.002
+  texture: "24d7727f52354d24a64bd6602a0ce71a7b484d05963da83b470360faa9ceab5f"
+  entity-type: WOLF
+僵尸疣猪兽:
+  drop-rate: 0.002
+  texture: "e67e18602e03035ad68967ce090235d8996663fb9ea47578d3a7ebbc42a5ccf9"
+  entity-type: ZOGLIN
+僵尸:
+  drop-rate: 0.002
+  texture: "56fc854bb84cf4b7697297973e02b79bc10698460b51a639c60e5e417734e11"
+  entity-type: ZOMBIE
+僵尸马:
+  drop-rate: 0.002
+  texture: "d22950f2d3efddb18de86f8f55ac518dce73f12a6e0f8636d551d8eb480ceec"
+  entity-type: ZOMBIE_HORSE
+僵尸鹦鹉螺:
+  drop-rate: 0.002
+  texture: "fd9a933376da44c3391307cb9f4cf03f16f3a54f495fd5a11bad8a373f9d5720"
+  entity-type: ZOMBIE_NAUTILUS
+僵尸村民:
+  drop-rate: 0.002
+  texture: "e5e08a8776c1764c3fe6a6ddd412dfcb87f41331dad479ac96c21df4bf3ac89c"
+  entity-type: ZOMBIE_VILLAGER
+僵尸猪灵:
+  drop-rate: 0.002
+  texture: "e935842af769380f78e8b8a88d1ea6ca2807c1e5693c2cf797456620833e936f"
+  entity-type: ZOMBIFIED_PIGLIN

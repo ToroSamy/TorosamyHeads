@@ -1,0 +1,10 @@
+reload-message: "&b[服务器娘]&a插件 &eTorosamyHeads &a重载成功喵~"
+load-mob-message: "&b[服务器娘]&a插件 &eTorosamyHeads &a成功加载 &e%amount% &a个头颅配置喵~"
+
+
+# 头颅名称与描述模板，可用占位符：
+player-head-name: '&e%entity%`s Head'
+mob-head-name: '&e%entity%`s Head'
+
+#player-head-lore: []
+#mob-head-lore: []

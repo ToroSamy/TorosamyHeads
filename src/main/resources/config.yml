@@ -1,0 +1,31 @@
+# 玩家头颅掉率
+drop-rate: 0.05
+# true = 只有被玩家击杀才掉落玩家头颅（自杀 / 被怪打死不掉）
+pk-only: true
+# 每级抢夺附魔增加的掉率：0.2 = 每级 +20%
+looting-rate: 0.05
+# true = 生物头颅只有被玩家击杀才掉落
+mob-pk-only: true
+# true = 有原版头颅物品的生物（僵尸头、苦力怕头…）直接用原版物品
+# false = 全部改用玩家头颅 + 材质，外观统一
+drop-vanilla-heads: true
+# 闪电苦力怕爆炸击杀时，原版会 100% 掉出对应头颅（生物头 / 死者自己的头）。
+# true  = 保留原版爆头：该次死亡完全按原版来，本插件不再额外掉头
+# false = 爆炸不再产生头颅，改按各生物自己的 drop-rate / 玩家的 drop-rate 处理
+charged-creeper-heads: false
+
+ignore-player-head:
+  - yweiyang
+
+charged-creeper-heads-mob: true
+
+permission-can-behead: "torosamyheads.canbehead"
+permission-can-behead-mob: "torosamyheads.canbeheadmob"
+
+permission-always-behead: "torosamyheads.alwaysbehead"
+permission-always-behead-mob: "torosamyheads.alwaysbeheadmob"
+
+default-drop-rate: 0.05
+
+black-worlds:
+  - lobby

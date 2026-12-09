@@ -1,0 +1,35 @@
+package net.torosamy.torosamyHeads.config;
+
+import net.torosamy.torosamyCore.config.IConfigManage;
+
+import java.util.List;
+
+public class MainConfig implements IConfigManage {
+    public Double dropRate;
+
+    public Boolean pkOnly;
+
+    public Double lootingRate;
+
+    public Boolean mobPkOnly;
+
+    public Boolean dropVanillaHeads;
+
+    public Boolean chargedCreeperHeads;
+
+    public Boolean chargedCreeperHeadsMob;
+
+    public Double defaultDropRate;
+
+    public List<String> blackWorlds;
+
+    public List<String> ignorePlayerHead;
+
+    public String permissionCanBehead;
+
+    public String permissionCanBeheadMob;
+
+    public String permissionAlwaysBehead;
+
+    public String permissionAlwaysBeheadMob;
+}
