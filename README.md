@@ -33,6 +33,7 @@
 | `/heads reload` | 重载配置与 `mobs.yml` 头颅数据 | `torosamyheads.reload` |
 | `/heads spawn-player <目标玩家> <接收玩家>` | 生成目标玩家的头颅并放入接收玩家背包 | `torosamyheads.spawn.player` |
 | `/heads spawn-mob <实体类型> <接收玩家>` | 按 `mobs.yml` 生成指定生物头颅并放入背包 | `torosamyheads.spawn.mob` |
+| `/heads catalog <页码> <玩家>` | 为指定玩家打开第 N 页头颅图鉴 | `torosamyheads.catalog.admin` |
 
 ## 权限
 
@@ -43,6 +44,7 @@
 | `torosamyheads.reload` | 重载插件 | 未声明 |
 | `torosamyheads.spawn.player` | 发放玩家头颅 | 未声明 |
 | `torosamyheads.spawn.mob` | 发放生物头颅 | 未声明 |
+| `torosamyheads.catalog.admin` | 为指定玩家打开头颅图鉴 | 未声明 |
 | `torosamyheads.canbehead` | 击杀玩家时才有概率掉落其头颅 | 未声明 |
 | `torosamyheads.canbeheadmob` | 击杀生物时才有概率掉落头颅 | 未声明 |
 | `torosamyheads.alwaysbehead` | 击杀玩家时必定掉落头颅 | 未声明 |
@@ -62,6 +64,7 @@
 
 ```yaml
 drop-rate: 0.05            # 玩家头颅掉率
+default-drop-rate: 0.05    # mobs.yml 中未写 drop-rate 时使用的默认掉率
 pk-only: true              # 仅玩家击杀时才掉落玩家头颅
 looting-rate: 0.05         # 每级抢夺增加的生物头颅掉率
 mob-pk-only: true          # 生物头颅仅玩家击杀时掉落
@@ -79,6 +82,13 @@ permission-can-behead: "torosamyheads.canbehead"
 permission-can-behead-mob: "torosamyheads.canbeheadmob"
 permission-always-behead: "torosamyheads.alwaysbehead"
 permission-always-behead-mob: "torosamyheads.alwaysbeheadmob"
+
+previous-page:            # 图鉴上一页按钮（display / material / item-flag-list）
+  display: "&b上一页"
+  material: ARROW
+next-page:                # 图鉴下一页按钮（同上）
+  display: "&b下一页"
+  material: ARROW
 ```
 
 `mobs.yml` 以名称为键，通过 `entity-type` 指定实体，并配置掉率与材质哈希，例如：
