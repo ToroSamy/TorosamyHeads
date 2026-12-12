@@ -112,7 +112,7 @@ public final class DeathListener implements Listener {
             return;
         }
 
-        ItemStack headItem = head.generateHead();
+        ItemStack headItem = head.getHead();
 
         if (headItem == null) {
             return;

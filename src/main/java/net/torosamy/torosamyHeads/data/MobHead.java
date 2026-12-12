@@ -37,33 +37,36 @@ public class MobHead {
 
     private final UUID uuid;
 
+    private final ItemStack head;
+
     public MobHead(double dropRate, EntityType type, String texture) {
         this.dropRate = dropRate;
         this.entityType = type;
         this.texture = texture;
         this.uuid = UUID.nameUUIDFromBytes(("torosamyheads:" + type.name()).getBytes(StandardCharsets.UTF_8));
-    }
 
-    public ItemStack generateHead() {
         ItemStack item = new ItemStack(Material.PLAYER_HEAD);
 
         if (!(item.getItemMeta() instanceof SkullMeta skullMeta)) {
-            return null;
+            this.head = item;
+            return;
         }
 
         applyTexture(skullMeta);
         applyDisplay(skullMeta);
 
         item.setItemMeta(skullMeta);
+        this.head = item;
+    }
 
-        return item;
+    public ItemStack getHead() {
+        return head.clone();
     }
 
     private void applyDisplay(SkullMeta skullMeta) {
-        String name = ConfigUtil.langConfig.mobHeadName
-                .replace("%entity%", entityType.name());
+        String name = ConfigUtil.langConfig.mobHeadName.replace("%entity%", entityType.name());
 
-        skullMeta.setDisplayName(MessageUtil.format(name));
+        skullMeta.displayName(MessageUtil.component(name));
     }
 
     private void applyLore(SkullMeta skullMeta) {

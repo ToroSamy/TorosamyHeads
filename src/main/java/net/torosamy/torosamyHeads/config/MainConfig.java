@@ -1,6 +1,7 @@
 package net.torosamy.torosamyHeads.config;
 
 import net.torosamy.torosamyCore.config.IConfigManage;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
@@ -32,4 +33,8 @@ public class MainConfig implements IConfigManage {
     public String permissionAlwaysBehead;
 
     public String permissionAlwaysBeheadMob;
+
+    public ItemStack previousPage;
+
+    public ItemStack nextPage;
 }

@@ -1,7 +1,9 @@
 package net.torosamy.torosamyHeads.commands;
 
+import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyHeads.api.TorosamyHeadsAPI;
+import net.torosamy.torosamyHeads.data.Catalog;
 import net.torosamy.torosamyHeads.data.MobHead;
 import net.torosamy.torosamyHeads.utils.ConfigUtil;
 import org.bukkit.NamespacedKey;
@@ -30,7 +32,7 @@ public class AdminCommand {
 
         TorosamyHeadsAPI.load();
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.reloadMessage));
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.reloadMessage));
     }
 
     @Command(value = "heads spawn-player <victim> <player>")
@@ -44,6 +46,20 @@ public class AdminCommand {
         }
 
         player.getInventory().addItem(head);
+    }
+
+    @Command(value = "heads catalog <page> <player>")
+    @Permission("torosamyheads.catalog.admin")
+    @CommandDescription("打开头颅图鉴")
+    public void catalogOther(CommandSender sender, @Argument("page")int page, @Argument("player")Player player) {
+        Catalog catalog = MenuHolder.getMenu(TorosamyHeadsAPI.TEXTURE_OWNER_NAME + page, Catalog.class);
+
+        if (catalog == null) {
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.pageError));
+            return;
+        }
+
+        player.openInventory(catalog.getInventory());
     }
 
     @Command(value = "heads spawn-mob <mob> <player>")
@@ -62,7 +78,7 @@ public class AdminCommand {
             return;
         }
 
-        ItemStack head = mobHead.generateHead();
+        ItemStack head = mobHead.getHead();
 
         if (head == null) {
             return;

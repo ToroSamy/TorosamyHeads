@@ -1,8 +1,11 @@
 package net.torosamy.torosamyHeads.api;
 
+import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.config.ConfigFile;
+import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyHeads.TorosamyHeads;
+import net.torosamy.torosamyHeads.data.Catalog;
 import net.torosamy.torosamyHeads.data.MobHead;
 import net.torosamy.torosamyHeads.utils.ConfigUtil;
 import org.bukkit.Bukkit;
@@ -28,6 +31,7 @@ public class TorosamyHeadsAPI {
 
     public static void load() {
         HEAD_CONFIG.clear();
+        MenuHolder.clearMenus(Catalog.class);
 
         YamlConfiguration dataFile = new ConfigFile(TorosamyHeads.getInstance(), "mobs.yml").getConfig(true);
 
@@ -58,12 +62,15 @@ public class TorosamyHeadsAPI {
 
             double dropRate = section.getDouble("drop-rate", ConfigUtil.mainConfig.defaultDropRate);
 
+            MobHead head = new MobHead(dropRate, entityType, texture);
 
-            HEAD_CONFIG.put(entityType, new MobHead(dropRate, entityType, texture));
+            Catalog catalog = Catalog.get(HEAD_CONFIG.size());
+            catalog.getInventory().addItem(head.getHead());
 
+            HEAD_CONFIG.put(entityType, head);
         }
 
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format(ConfigUtil.langConfig.loadMobMessage.replace("%amount%", String.valueOf(HEAD_CONFIG.size()))));
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component(ConfigUtil.langConfig.loadMobMessage.replace("%amount%", String.valueOf(HEAD_CONFIG.size()))));
     }
 
     public static MobHead getMobHead(EntityType type) {
@@ -81,7 +88,7 @@ public class TorosamyHeadsAPI {
 
         String name = ConfigUtil.langConfig.playerHeadName.replace("%entity%", player.getName());
 
-        meta.setDisplayName(MessageUtil.format(name));
+        meta.displayName(MessageUtil.component(name));
 
         itemStack.setItemMeta(meta);
 
@@ -89,12 +96,9 @@ public class TorosamyHeadsAPI {
     }
 
     public static List<String> getEntityNames() {
-        List<String> names = new ArrayList<>();
-
-        for (EntityType type : HEAD_CONFIG.keySet()) {
-            names.add(type.name());
-        }
-
-        return names;
+        return HEAD_CONFIG.keySet()
+                .stream()
+                .map(Enum::name)
+                .toList();
     }
 }

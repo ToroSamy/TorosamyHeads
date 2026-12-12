@@ -15,5 +15,9 @@ public class LangConfig implements IConfigManage {
 
 //    public List<String> mobHeadLore;
 
+    public String catalogTitle;
+
     public String loadMobMessage;
+
+    public String pageError;
 }

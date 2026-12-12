@@ -24,15 +24,15 @@ public class TorosamyHeads extends JavaPlugin {
         TorosamyHeadsAPI.load();
 
 
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&a插件 &eTorosamyHeads &a成功开启喵~"));
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&a插件 &eTorosamyHeads &a成功开启喵~"));
     }
 
     @Override
     public void onDisable() {
         instance = null;
 
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&c插件 &eTorosamyHeads &c成功关闭喵~"));
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&c作者 &eTorosamy|yweiyang"));
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c插件 &eTorosamyHeads &c成功关闭喵~"));
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c作者 &eTorosamy|yweiyang"));
     }
 
     public static TorosamyHeads getInstance() {
