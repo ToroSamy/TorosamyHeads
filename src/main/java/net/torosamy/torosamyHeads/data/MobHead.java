@@ -1,7 +1,7 @@
 package net.torosamy.torosamyHeads.data;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
-import net.torosamy.torosamyCore.utils.MessageUtil;
+import net.torosamy.torosamyCore.item.meta.DisplayName;
 import net.torosamy.torosamyHeads.api.TorosamyHeadsAPI;
 import net.torosamy.torosamyHeads.utils.ConfigUtil;
 import org.bukkit.Bukkit;
@@ -53,9 +53,9 @@ public class MobHead {
         }
 
         applyTexture(skullMeta);
-        applyDisplay(skullMeta);
-
         item.setItemMeta(skullMeta);
+        applyDisplay(item);
+
         this.head = item;
     }
 
@@ -63,10 +63,10 @@ public class MobHead {
         return head.clone();
     }
 
-    private void applyDisplay(SkullMeta skullMeta) {
+    private void applyDisplay(ItemStack item) {
         String name = ConfigUtil.langConfig.mobHeadName.replace("%entity%", entityType.name());
 
-        skullMeta.displayName(MessageUtil.component(name));
+        DisplayName.getInstance().setValue(null, item, name);
     }
 
     private void applyLore(SkullMeta skullMeta) {

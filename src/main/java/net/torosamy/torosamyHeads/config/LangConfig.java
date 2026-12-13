@@ -18,6 +18,4 @@ public class LangConfig implements IConfigManage {
     public String catalogTitle;
 
     public String loadMobMessage;
-
-    public String pageError;
 }

@@ -55,7 +55,7 @@ public class AdminCommand {
         Catalog catalog = MenuHolder.getMenu(TorosamyHeadsAPI.TEXTURE_OWNER_NAME + page, Catalog.class);
 
         if (catalog == null) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.pageError));
+            sender.sendMessage(MessageUtil.component(MessageUtil.invalidPage()));
             return;
         }
 

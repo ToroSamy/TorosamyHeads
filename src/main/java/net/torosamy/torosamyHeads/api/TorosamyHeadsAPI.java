@@ -2,6 +2,7 @@ package net.torosamy.torosamyHeads.api;
 
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.config.ConfigFile;
+import net.torosamy.torosamyCore.item.meta.DisplayName;
 import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyHeads.TorosamyHeads;
@@ -86,11 +87,9 @@ public class TorosamyHeadsAPI {
 
         meta.setOwningPlayer(player);
 
-        String name = ConfigUtil.langConfig.playerHeadName.replace("%entity%", player.getName());
-
-        meta.displayName(MessageUtil.component(name));
-
         itemStack.setItemMeta(meta);
+
+        DisplayName.getInstance().setValue(null, itemStack, ConfigUtil.langConfig.playerHeadName.replace("%entity%", player.getName()));
 
         return itemStack;
     }
