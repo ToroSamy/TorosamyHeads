@@ -110,8 +110,6 @@ public final class DeathListener implements Listener {
             }
         }
 
-
-
         MobHead head = TorosamyHeadsAPI.getMobHead(event.getEntity().getType());
 
         if (head == null) {

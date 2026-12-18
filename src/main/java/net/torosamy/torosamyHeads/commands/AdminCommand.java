@@ -52,7 +52,7 @@ public class AdminCommand {
     @Permission("torosamyheads.catalog.admin")
     @CommandDescription("打开头颅图鉴")
     public void catalogOther(CommandSender sender, @Argument("page")int page, @Argument("player")Player player) {
-        Catalog catalog = MenuHolder.getMenu(TorosamyHeadsAPI.TEXTURE_OWNER_NAME + page, Catalog.class);
+        Catalog catalog = MenuHolder.getMenu(TorosamyHeadsAPI.TOROSAMY_HEAD_KEY + page, Catalog.class);
 
         if (catalog == null) {
             sender.sendMessage(MessageUtil.component(MessageUtil.invalidPage()));

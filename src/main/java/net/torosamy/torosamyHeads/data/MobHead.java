@@ -1,20 +1,14 @@
 package net.torosamy.torosamyHeads.data;
 
-import com.destroystokyo.paper.profile.PlayerProfile;
-import net.torosamy.torosamyCore.item.meta.DisplayName;
+import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyHeads.api.TorosamyHeadsAPI;
 import net.torosamy.torosamyHeads.utils.ConfigUtil;
-import org.bukkit.Bukkit;
-import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
-import org.bukkit.profile.PlayerTextures;
 
-import java.net.MalformedURLException;
-import java.net.URI;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
@@ -36,8 +30,6 @@ public class MobHead {
 
     private final EntityType entityType;
 
-    private final String texture;
-
     private final String dropFormula;
 
     private final int hashCode;
@@ -46,34 +38,15 @@ public class MobHead {
 
     private final ItemStack head;
 
-    public MobHead(double dropRate, EntityType type, String texture) {
-        this(type.name(), dropRate, type, texture, null, 0);
-    }
 
-    public MobHead(double dropRate, EntityType type, String texture, String dropFormula) {
-        this(type.name(), dropRate, type, texture, dropFormula, 0);
-    }
-
-    public MobHead(String name, double dropRate, EntityType type, String texture, String dropFormula, int hashCode) {
+    public MobHead(ConfigurationSection config, ItemStack item, String name, EntityType type) {
         this.name = name;
-        this.dropRate = dropRate;
         this.entityType = type;
-        this.texture = texture;
-        this.dropFormula = dropFormula;
-        this.hashCode = hashCode;
+        this.dropRate = config.getDouble("drop-rate", ConfigUtil.mainConfig.defaultDropRate);
+        this.dropFormula =  config.getString("drop-formula", null);
+        this.hashCode = TorosamyCoreAPI.saveString(config).hashCode();
         this.uuid = UUID.nameUUIDFromBytes(("torosamyheads:" + type.name()).getBytes(StandardCharsets.UTF_8));
 
-        ItemStack item = new ItemStack(Material.PLAYER_HEAD);
-
-        if (!(item.getItemMeta() instanceof SkullMeta skullMeta)) {
-            this.head = item;
-            return;
-        }
-
-        applyTexture(skullMeta);
-        item.setItemMeta(skullMeta);
-        applyDisplay(item);
-        applyIdentifier(item);
 
         this.head = item;
     }
@@ -103,29 +76,7 @@ public class MobHead {
         return dropFormula;
     }
 
-    private void applyDisplay(ItemStack item) {
-        String name = ConfigUtil.langConfig.mobHeadName.replace("%entity%", this.name);
 
-        DisplayName.getInstance().setValue(null, item, name);
-    }
-
-    private void applyLore(SkullMeta skullMeta) {
-        //TODO
-//        skullMeta.setLore(ConfigUtil.langConfig.mobHeadLore);
-    }
-
-    private void applyTexture(SkullMeta meta) {
-        try {
-            URL skin = URI.create(TorosamyHeadsAPI.TEXTURE_URL + texture).toURL();
-            PlayerProfile profile = Bukkit.createProfile(uuid, TorosamyHeadsAPI.TEXTURE_OWNER_NAME);
-            PlayerTextures textures = profile.getTextures();
-            textures.setSkin(skin);
-            profile.setTextures(textures);
-
-            meta.setOwnerProfile(profile);
-        } catch (MalformedURLException _) {
-        }
-    }
 
     public boolean rollDrop() {
         return rollDrop(0.0);

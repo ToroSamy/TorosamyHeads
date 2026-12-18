@@ -9,12 +9,6 @@ public class LangConfig implements IConfigManage {
 
     public String playerHeadName;
 
-//    public List<String> playerHeadLore;
-
-    public String mobHeadName;
-
-//    public List<String> mobHeadLore;
-
     public String catalogTitle;
 
     public String loadMobMessage;

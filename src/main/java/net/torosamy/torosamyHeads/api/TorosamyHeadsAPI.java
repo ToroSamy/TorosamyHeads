@@ -27,11 +27,8 @@ import java.util.*;
 
 public class TorosamyHeadsAPI {
     private static final Map<EntityType, MobHead> HEAD_CONFIG = new HashMap<>();
+
     private static final Map<String, MobHead> HEAD_CONFIG_BY_NAME = new HashMap<>();
-
-    public static final String TEXTURE_URL = "https://textures.minecraft.net/texture/";
-
-    public static final String TEXTURE_OWNER_NAME = "TorosamyHead";
 
     public static final String TOROSAMY_HEAD_KEY = "TorosamyHead";
 
@@ -70,11 +67,13 @@ public class TorosamyHeadsAPI {
                 continue;
             }
 
-            double dropRate = section.getDouble("drop-rate", ConfigUtil.mainConfig.defaultDropRate);
-            String dropFormula = section.getString("drop-formula", null);
-            int hashCode = TorosamyCoreAPI.saveString(section).hashCode();
+            ItemStack item = TorosamyCoreAPI.generateItem(section);
 
-            MobHead head = new MobHead(name, dropRate, entityType, texture, dropFormula, hashCode);
+            if (!(item.getItemMeta() instanceof SkullMeta)) {
+                continue;
+            }
+
+            MobHead head = new MobHead(section, item, name, entityType);
 
             Catalog catalog = Catalog.get(HEAD_CONFIG.size());
             catalog.getInventory().addItem(head.getHead());

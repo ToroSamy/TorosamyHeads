@@ -24,7 +24,7 @@ public class Catalog extends MenuHolder {
 
     public static Catalog get(int headIndex) {
         int page = (headIndex / 28) + 1;
-        Catalog catalog = Catalog.getMenu(TorosamyHeadsAPI.TEXTURE_OWNER_NAME + page, Catalog.class);
+        Catalog catalog = Catalog.getMenu(TorosamyHeadsAPI.TOROSAMY_HEAD_KEY + page, Catalog.class);
 
         if (catalog == null) {
             return new Catalog(page);
@@ -34,7 +34,7 @@ public class Catalog extends MenuHolder {
     }
 
     public Catalog(int page) {
-        super(TorosamyHeadsAPI.TEXTURE_OWNER_NAME + page, ConfigUtil.langConfig.catalogTitle, 54, true, fillItemSlots);
+        super(TorosamyHeadsAPI.TOROSAMY_HEAD_KEY + page, ConfigUtil.langConfig.catalogTitle, 54, true, fillItemSlots);
         inventory.setItem(53, ConfigUtil.mainConfig.nextPage);
         inventory.setItem(52, ConfigUtil.mainConfig.previousPage);
         this.page = page;
@@ -48,7 +48,7 @@ public class Catalog extends MenuHolder {
         }
 
         if (page > 1) {
-            Catalog menu = MenuHolder.getMenu(TorosamyHeadsAPI.TEXTURE_OWNER_NAME + (page - 1), Catalog.class);
+            Catalog menu = MenuHolder.getMenu(TorosamyHeadsAPI.TOROSAMY_HEAD_KEY + (page - 1), Catalog.class);
 
             if (menu == null) {
                 return true;
@@ -66,7 +66,7 @@ public class Catalog extends MenuHolder {
         }
 
         if (page < TorosamyCoreAPI.getTotalPage(TorosamyHeadsAPI.getEntityNames().size(), 28)) {
-            Catalog menu = MenuHolder.getMenu(TorosamyHeadsAPI.TEXTURE_OWNER_NAME + (page + 1), Catalog.class);
+            Catalog menu = MenuHolder.getMenu(TorosamyHeadsAPI.TOROSAMY_HEAD_KEY + (page + 1), Catalog.class);
 
             if (menu == null) {
                 return true;
