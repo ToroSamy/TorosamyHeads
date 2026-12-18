@@ -3,6 +3,7 @@ package net.torosamy.torosamyHeads.listener;
 import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyHeads.api.TorosamyHeadsAPI;
 import net.torosamy.torosamyHeads.data.MobHead;
+import net.torosamy.torosamyHeads.utils.ConfigUtil;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerItemHeldEvent;
@@ -28,7 +29,7 @@ public class UpdateHeadListener implements Listener {
         }
 
         int oldHashCode = NbtUtil.getInteger(item, TorosamyHeadsAPI.TOROSAMY_HEAD_HASH_CODE_KEY);
-        if (oldHashCode == head.getHashCode()) {
+        if (oldHashCode == head.getHashCode() || oldHashCode == ConfigUtil.mainConfig.playerHeadRandomCode) {
             return;
         }
 

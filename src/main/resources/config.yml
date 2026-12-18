@@ -52,3 +52,6 @@ next-page:
   material: ARROW
   item-flag-list:
     - "HIDE_ATTRIBUTES"
+
+player-head-name: '&e%entity%的头'
+player-head-random-code: 114514

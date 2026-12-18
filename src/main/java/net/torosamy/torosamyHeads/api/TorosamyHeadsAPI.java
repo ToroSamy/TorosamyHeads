@@ -115,7 +115,9 @@ public class TorosamyHeadsAPI {
 
         itemStack.setItemMeta(meta);
 
-        DisplayName.getInstance().setValue(null, itemStack, ConfigUtil.langConfig.playerHeadName.replace("%entity%", player.getName()));
+        DisplayName.getInstance().setValue(null, itemStack, ConfigUtil.mainConfig.playerHeadName.replace("%entity%", player.getName()));
+
+        NbtUtil.setInteger(itemStack, TorosamyHeadsAPI.TOROSAMY_HEAD_HASH_CODE_KEY, ConfigUtil.mainConfig.playerHeadRandomCode);
 
         return itemStack;
     }

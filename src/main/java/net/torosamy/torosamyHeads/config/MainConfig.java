@@ -43,4 +43,8 @@ public class MainConfig implements IConfigManage {
     public Boolean opAlwaysBehead;
     
     public Boolean opAlwaysBeheadMob;
+
+    public String playerHeadName;
+
+    public Integer playerHeadRandomCode;
 }
