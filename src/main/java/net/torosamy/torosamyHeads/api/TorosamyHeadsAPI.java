@@ -61,12 +61,6 @@ public class TorosamyHeadsAPI {
                 continue;
             }
 
-            String texture = section.getString("texture", null);
-
-            if (texture == null) {
-                continue;
-            }
-
             ItemStack item = TorosamyCoreAPI.generateItem(section);
 
             if (!(item.getItemMeta() instanceof SkullMeta)) {
