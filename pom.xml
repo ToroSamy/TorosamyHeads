@@ -28,6 +28,10 @@
             <groupId>net.torosamy</groupId>
             <artifactId>TorosamyCore</artifactId>
         </dependency>
+        <dependency>
+            <groupId>me.clip</groupId>
+            <artifactId>placeholderapi</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

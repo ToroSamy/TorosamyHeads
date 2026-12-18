@@ -2,6 +2,7 @@ package net.torosamy.torosamyHeads.data;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
 import net.torosamy.torosamyCore.item.meta.DisplayName;
+import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyHeads.api.TorosamyHeadsAPI;
 import net.torosamy.torosamyHeads.utils.ConfigUtil;
 import org.bukkit.Bukkit;
@@ -29,20 +30,37 @@ public class MobHead {
             EntityType.PIGLIN
     );
 
+    private final String name;
+
     private final Double dropRate;
 
     private final EntityType entityType;
 
     private final String texture;
 
+    private final String dropFormula;
+
+    private final int hashCode;
+
     private final UUID uuid;
 
     private final ItemStack head;
 
     public MobHead(double dropRate, EntityType type, String texture) {
+        this(type.name(), dropRate, type, texture, null, 0);
+    }
+
+    public MobHead(double dropRate, EntityType type, String texture, String dropFormula) {
+        this(type.name(), dropRate, type, texture, dropFormula, 0);
+    }
+
+    public MobHead(String name, double dropRate, EntityType type, String texture, String dropFormula, int hashCode) {
+        this.name = name;
         this.dropRate = dropRate;
         this.entityType = type;
         this.texture = texture;
+        this.dropFormula = dropFormula;
+        this.hashCode = hashCode;
         this.uuid = UUID.nameUUIDFromBytes(("torosamyheads:" + type.name()).getBytes(StandardCharsets.UTF_8));
 
         ItemStack item = new ItemStack(Material.PLAYER_HEAD);
@@ -55,16 +73,38 @@ public class MobHead {
         applyTexture(skullMeta);
         item.setItemMeta(skullMeta);
         applyDisplay(item);
+        applyIdentifier(item);
 
         this.head = item;
+    }
+
+    private void applyIdentifier(ItemStack item) {
+        NbtUtil.setString(item, TorosamyHeadsAPI.TOROSAMY_HEAD_KEY, name);
+        NbtUtil.setInteger(item, TorosamyHeadsAPI.TOROSAMY_HEAD_HASH_CODE_KEY, hashCode);
     }
 
     public ItemStack getHead() {
         return head.clone();
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public int getHashCode() {
+        return hashCode;
+    }
+
+    public double getDropRate() {
+        return dropRate;
+    }
+
+    public String getDropFormula() {
+        return dropFormula;
+    }
+
     private void applyDisplay(ItemStack item) {
-        String name = ConfigUtil.langConfig.mobHeadName.replace("%entity%", entityType.name());
+        String name = ConfigUtil.langConfig.mobHeadName.replace("%entity%", this.name);
 
         DisplayName.getInstance().setValue(null, item, name);
     }
@@ -92,7 +132,7 @@ public class MobHead {
     }
 
     public boolean rollDrop(double rate) {
-        double chance = dropRate + rate;
+        double chance = dropRate * (1.0D + rate);
 
         if (chance <= 0.0D) {
             return false;

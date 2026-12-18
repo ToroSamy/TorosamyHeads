@@ -2,8 +2,8 @@
 drop-rate: 0.05
 # true = 只有被玩家击杀才掉落玩家头颅（自杀 / 被怪打死不掉）
 pk-only: true
-# 每级抢夺附魔增加的掉率：0.2 = 每级 +20%
-looting-rate: 0.05
+# 每级抢夺附魔增加的倍率：0.2 = 每级 +20%（抢夺 V 时为基础掉率的 2 倍）
+looting-rate: 0.2
 # true = 生物头颅只有被玩家击杀才掉落
 mob-pk-only: true
 # true = 有原版头颅物品的生物（僵尸头、苦力怕头…）直接用原版物品
@@ -25,7 +25,18 @@ permission-can-behead-mob: "torosamyheads.canbeheadmob"
 permission-always-behead: "torosamyheads.alwaysbehead"
 permission-always-behead-mob: "torosamyheads.alwaysbeheadmob"
 
+op-always-behead: false
+op-always-behead-mob: false
+
 default-drop-rate: 0.05
+
+# 自定义生物头颅掉率公式（留空 = 使用默认固定掉率 × 抢夺加成）
+# 可用内置变量：{base} 该生物基础掉率，{looting} 击杀者抢夺等级，{looting_rate} 每级抢夺倍率
+# 支持 PlaceholderAPI 占位符 %...%（按击杀者解析；无法解析时回退默认掉率）
+# 支持 + - * / ( ) 与小数，计算结果限制在 0~1（>=1 视为必定掉落）
+# 示例：{base} * (1 + {looting} * {looting_rate}) * %my_weapon_head_multiplier%
+# 也可在 mobs.yml 的单个生物下写 drop-formula 覆盖此全局公式
+drop-formula: ""
 
 black-worlds:
   - lobby

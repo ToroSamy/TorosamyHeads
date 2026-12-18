@@ -22,6 +22,8 @@ public class MainConfig implements IConfigManage {
 
     public Double defaultDropRate;
 
+    public String dropFormula;
+
     public List<String> blackWorlds;
 
     public List<String> ignorePlayerHead;
@@ -37,4 +39,8 @@ public class MainConfig implements IConfigManage {
     public ItemStack previousPage;
 
     public ItemStack nextPage;
+
+    public Boolean opAlwaysBehead;
+    
+    public Boolean opAlwaysBeheadMob;
 }

@@ -3,6 +3,7 @@ package net.torosamy.torosamyHeads.listener;
 import net.torosamy.torosamyHeads.api.TorosamyHeadsAPI;
 import net.torosamy.torosamyHeads.data.MobHead;
 import net.torosamy.torosamyHeads.utils.ConfigUtil;
+import net.torosamy.torosamyHeads.utils.DropFormula;
 import org.bukkit.Material;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.enchantments.Enchantment;
@@ -74,7 +75,12 @@ public final class DeathListener implements Listener {
             return;
         }
 
-        if (killer.hasPermission(ConfigUtil.mainConfig.permissionAlwaysBehead)) {
+        if (ConfigUtil.mainConfig.opAlwaysBehead && killer.isOp()) {
+            event.getDrops().add(head);
+            return;
+        }
+
+        if (!killer.isOp() && killer.hasPermission(ConfigUtil.mainConfig.permissionAlwaysBehead)) {
             event.getDrops().add(head);
             return;
         }
@@ -128,8 +134,10 @@ public final class DeathListener implements Listener {
 
         Player killer = event.getEntity().getKiller();
 
-        if (killer == null && !ConfigUtil.mainConfig.mobPkOnly && head.rollDrop()) {
-            event.getDrops().add(headItem);
+        if (killer == null && !ConfigUtil.mainConfig.mobPkOnly) {
+            if (shouldDrop(head, null, 0)) {
+                event.getDrops().add(headItem);
+            }
             return;
         }
 
@@ -137,7 +145,12 @@ public final class DeathListener implements Listener {
             return;
         }
 
-        if (killer.hasPermission(ConfigUtil.mainConfig.permissionAlwaysBeheadMob)) {
+        if (ConfigUtil.mainConfig.opAlwaysBeheadMob && killer.isOp()) {
+            event.getDrops().add(headItem);
+            return;
+        }
+
+        if (!killer.isOp() && killer.hasPermission(ConfigUtil.mainConfig.permissionAlwaysBeheadMob)) {
             event.getDrops().add(headItem);
             return;
         }
@@ -149,11 +162,25 @@ public final class DeathListener implements Listener {
 
         int level = killer.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.LOOTING);
 
-        if (!head.rollDrop(level * ConfigUtil.mainConfig.lootingRate)) {
+        if (!shouldDrop(head, killer, level)) {
             return;
         }
 
         event.getDrops().add(headItem);
+    }
+
+    private static boolean shouldDrop(MobHead head, Player killer, int lootingLevel) {
+        String formula = head.getDropFormula();
+        if (formula == null || formula.isBlank()) {
+            formula = ConfigUtil.mainConfig.dropFormula;
+        }
+        if (formula != null && !formula.isBlank()) {
+            Double chance = DropFormula.evaluate(formula, killer, head.getDropRate(), lootingLevel, ConfigUtil.mainConfig.lootingRate);
+            if (chance != null) {
+                return ThreadLocalRandom.current().nextDouble() < chance;
+            }
+        }
+        return head.rollDrop(lootingLevel * ConfigUtil.mainConfig.lootingRate);
     }
 
 

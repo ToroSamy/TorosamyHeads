@@ -6,3 +6,4 @@ website: '${plugin.yml.website}'
 api-version: '${plugin.yml.api}'
 depend:
   - TorosamyCore
+  - PlaceholderAPI
