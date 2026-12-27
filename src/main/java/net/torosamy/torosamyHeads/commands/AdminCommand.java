@@ -12,10 +12,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.incendo.cloud.annotations.Argument;
-import org.incendo.cloud.annotations.Command;
-import org.incendo.cloud.annotations.CommandDescription;
-import org.incendo.cloud.annotations.Permission;
+import org.incendo.cloud.annotations.*;
 import org.incendo.cloud.annotations.suggestion.Suggestions;
 import org.incendo.cloud.context.CommandContext;
 import org.incendo.cloud.context.CommandInput;
@@ -35,15 +32,21 @@ public class AdminCommand {
         sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.reloadMessage));
     }
 
-    @Command(value = "heads spawn-player <victim> <player>")
+    @Command(value = "heads spawn-player <victim> <player> [amount]")
     @Permission("torosamyheads.spawn.player")
     @CommandDescription("获取玩家的头颅")
-    public void spawnPlayer(CommandSender sender, @Argument("victim")Player victim, @Argument("player")Player player) {
+    public void spawnPlayer(CommandSender sender,
+                            @Argument("victim")Player victim,
+                            @Argument("player")Player player,
+                            @Argument("amount")@Default("1") Integer amount) {
         ItemStack head = TorosamyHeadsAPI.generatePlayerHead(victim);
 
         if (head == null) {
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.entityTypeNotFound));
             return;
         }
+
+        head.setAmount(amount);
 
         player.getInventory().addItem(head);
     }
@@ -62,27 +65,35 @@ public class AdminCommand {
         player.openInventory(catalog.getInventory());
     }
 
-    @Command(value = "heads spawn-mob <mob> <player>")
+    @Command(value = "heads spawn-mob <mob> <player> [amount]")
     @Permission("torosamyheads.spawn.mob")
     @CommandDescription("获取生物的头颅")
-    public void spawnMobs(CommandSender sender, @Argument(value = "mob", suggestions = "mob")String entityTypeName, @Argument("player")Player player) {
+    public void spawnMobs(CommandSender sender,
+                          @Argument(value = "mob", suggestions = "mob")String entityTypeName,
+                          @Argument("player")Player player,
+                          @Argument("amount")@Default("1") Integer amount) {
         EntityType entityType = Registry.ENTITY_TYPE.get(NamespacedKey.minecraft(entityTypeName.toLowerCase(Locale.ROOT)));
 
         if (entityType == null) {
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.entityTypeNotFound));
             return;
         }
 
         MobHead mobHead = TorosamyHeadsAPI.getMobHead(entityType);
 
         if (mobHead == null) {
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.entityTypeNotFound));
             return;
         }
 
         ItemStack head = mobHead.getHead();
 
         if (head == null) {
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.entityTypeNotFound));
             return;
         }
+
+        head.setAmount(amount);
 
         player.getInventory().addItem(head);
     }
