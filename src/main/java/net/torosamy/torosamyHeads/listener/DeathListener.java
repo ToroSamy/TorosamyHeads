@@ -110,64 +110,59 @@ public final class DeathListener implements Listener {
             }
         }
 
-        MobHead head = TorosamyHeadsAPI.getMobHead(event.getEntity().getType());
+        for (MobHead head : TorosamyHeadsAPI.getMobHeads(event.getEntity().getType())) {
+            ItemStack headItem = head.getHead();
 
-        if (head == null) {
-            return;
-        }
-
-        ItemStack headItem = head.getHead();
-
-        if (headItem == null) {
-            return;
-        }
-
-        if (ConfigUtil.mainConfig.chargedCreeperHeadsMob && isChargedCreeperKill(event)) {
-            if (ConfigUtil.mainConfig.dropVanillaHeads && head.isVanillaEntity()) {
+            if (headItem == null) {
                 return;
             }
-            event.getDrops().add(headItem);
-            return;
-        }
 
-        Player killer = event.getEntity().getKiller();
-
-        if (killer == null && !ConfigUtil.mainConfig.mobPkOnly) {
-            if (shouldDrop(head, null, 0)) {
+            if (ConfigUtil.mainConfig.chargedCreeperHeadsMob && isChargedCreeperKill(event)) {
+                if (ConfigUtil.mainConfig.dropVanillaHeads && head.isVanillaEntity()) {
+                    return;
+                }
                 event.getDrops().add(headItem);
+                return;
             }
-            return;
-        }
 
-        if (killer == null || !killer.isOnline()) {
-            return;
-        }
+            Player killer = event.getEntity().getKiller();
 
-        if (ConfigUtil.mainConfig.opAlwaysBeheadMob && killer.isOp()) {
+            if (killer == null && !ConfigUtil.mainConfig.mobPkOnly) {
+                if (shouldDrop(head, null, 0)) {
+                    event.getDrops().add(headItem);
+                }
+                return;
+            }
+
+            if (killer == null || !killer.isOnline()) {
+                return;
+            }
+
+            if (ConfigUtil.mainConfig.opAlwaysBeheadMob && killer.isOp()) {
+                event.getDrops().add(headItem);
+                return;
+            }
+
+            if (!killer.isOp() && killer.hasPermission(ConfigUtil.mainConfig.permissionAlwaysBeheadMob)) {
+                event.getDrops().add(headItem);
+                return;
+            }
+
+            if (!killer.hasPermission(ConfigUtil.mainConfig.permissionCanBeheadMob)) {
+                return;
+            }
+
+            int level = killer.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.LOOTING);
+
+            if (!shouldDrop(head, killer, level)) {
+                return;
+            }
+
             event.getDrops().add(headItem);
-            return;
         }
-
-        if (!killer.isOp() && killer.hasPermission(ConfigUtil.mainConfig.permissionAlwaysBeheadMob)) {
-            event.getDrops().add(headItem);
-            return;
-        }
-
-        if (!killer.hasPermission(ConfigUtil.mainConfig.permissionCanBeheadMob)) {
-            return;
-        }
-
-
-        int level = killer.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.LOOTING);
-
-        if (!shouldDrop(head, killer, level)) {
-            return;
-        }
-
-        event.getDrops().add(headItem);
     }
 
-    private static boolean shouldDrop(MobHead head, Player killer, int lootingLevel) {
+    private boolean shouldDrop(MobHead head, Player killer, int lootingLevel) {
         String formula = head.getDropFormula();
         if (formula == null || formula.isBlank()) {
             formula = ConfigUtil.mainConfig.dropFormula;
@@ -182,30 +177,11 @@ public final class DeathListener implements Listener {
     }
 
 
-    private static boolean isChargedCreeperKill(EntityDeathEvent event) {
+    private boolean isChargedCreeperKill(EntityDeathEvent event) {
         DamageSource source = event.getDamageSource();
 
         Entity causing = source.getCausingEntity() != null ? source.getCausingEntity() : source.getDirectEntity();
 
         return causing instanceof Creeper creeper && creeper.isPowered();
     }
-
-
-    // 材质属于原版自带头颅材质并且没有自定义名字
-    private static boolean isVanillaMobHead(ItemStack stack) {
-        if (stack == null) {
-            return false;
-        }
-
-        Material type = stack.getType();
-
-        if (type == Material.PLAYER_HEAD || VANILLA_HEADS.contains(type)) {
-            return false;
-        }
-
-        ItemMeta meta = stack.getItemMeta();
-
-        return meta == null || !meta.hasDisplayName();
-    }
-
 }

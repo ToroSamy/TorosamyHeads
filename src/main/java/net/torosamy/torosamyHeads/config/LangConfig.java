@@ -12,4 +12,6 @@ public class LangConfig implements IConfigManage {
     public String loadMobMessage;
 
     public String entityTypeNotFound;
+
+    public String mobNameNotFound;
 }

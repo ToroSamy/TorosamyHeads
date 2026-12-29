@@ -65,7 +65,7 @@ public class Catalog extends MenuHolder {
             return false;
         }
 
-        if (page < TorosamyCoreAPI.getTotalPage(TorosamyHeadsAPI.getEntityNames().size(), 28)) {
+        if (page < TorosamyCoreAPI.getTotalPage(TorosamyHeadsAPI.getMobNames().size(), 28)) {
             Catalog menu = MenuHolder.getMenu(TorosamyHeadsAPI.TOROSAMY_HEAD_KEY + (page + 1), Catalog.class);
 
             if (menu == null) {

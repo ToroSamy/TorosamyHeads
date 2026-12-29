@@ -6,10 +6,7 @@ import net.torosamy.torosamyHeads.api.TorosamyHeadsAPI;
 import net.torosamy.torosamyHeads.data.Catalog;
 import net.torosamy.torosamyHeads.data.MobHead;
 import net.torosamy.torosamyHeads.utils.ConfigUtil;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.incendo.cloud.annotations.*;
@@ -18,7 +15,6 @@ import org.incendo.cloud.context.CommandContext;
 import org.incendo.cloud.context.CommandInput;
 
 import java.util.List;
-import java.util.Locale;
 
 public class AdminCommand {
     @Command(value = "heads reload")
@@ -40,11 +36,6 @@ public class AdminCommand {
                             @Argument("player")Player player,
                             @Argument("amount")@Default("1") Integer amount) {
         ItemStack head = TorosamyHeadsAPI.generatePlayerHead(victim);
-
-        if (head == null) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.entityTypeNotFound));
-            return;
-        }
 
         head.setAmount(amount);
 
@@ -69,20 +60,14 @@ public class AdminCommand {
     @Permission("torosamyheads.spawn.mob")
     @CommandDescription("获取生物的头颅")
     public void spawnMobs(CommandSender sender,
-                          @Argument(value = "mob", suggestions = "mob")String entityTypeName,
+                          @Argument(value = "mob", suggestions = "mob")String name,
                           @Argument("player")Player player,
                           @Argument("amount")@Default("1") Integer amount) {
-        EntityType entityType = Registry.ENTITY_TYPE.get(NamespacedKey.minecraft(entityTypeName.toLowerCase(Locale.ROOT)));
 
-        if (entityType == null) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.entityTypeNotFound));
-            return;
-        }
-
-        MobHead mobHead = TorosamyHeadsAPI.getMobHead(entityType);
+        MobHead mobHead = TorosamyHeadsAPI.getMobHead(name);
 
         if (mobHead == null) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.entityTypeNotFound));
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.mobNameNotFound));
             return;
         }
 
@@ -100,6 +85,6 @@ public class AdminCommand {
 
     @Suggestions("mob")
     public List<String> suggestMobs(CommandContext<CommandSender> context, CommandInput input) {
-        return TorosamyHeadsAPI.getEntityNames();
+        return TorosamyHeadsAPI.getMobNames();
     }
 }

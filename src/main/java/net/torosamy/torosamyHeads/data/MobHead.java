@@ -1,6 +1,7 @@
 package net.torosamy.torosamyHeads.data;
 
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
+import net.torosamy.torosamyCore.item.meta.SkullData;
 import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyHeads.api.TorosamyHeadsAPI;
 import net.torosamy.torosamyHeads.utils.ConfigUtil;
@@ -34,10 +35,9 @@ public class MobHead {
 
     private final int hashCode;
 
-    private final UUID uuid;
-
     private final ItemStack head;
 
+    private final String texture;
 
     public MobHead(ConfigurationSection config, ItemStack item, String name, EntityType type) {
         this.name = name;
@@ -45,15 +45,12 @@ public class MobHead {
         this.dropRate = config.getDouble("drop-rate", ConfigUtil.mainConfig.defaultDropRate);
         this.dropFormula =  config.getString("drop-formula", null);
         this.hashCode = TorosamyCoreAPI.saveString(config).hashCode();
-        this.uuid = UUID.nameUUIDFromBytes(("torosamyheads:" + type.name()).getBytes(StandardCharsets.UTF_8));
+        this.texture = SkullData.getInstance().getValue(item);
 
-
-        this.head = item;
-    }
-
-    private void applyIdentifier(ItemStack item) {
         NbtUtil.setString(item, TorosamyHeadsAPI.TOROSAMY_HEAD_KEY, name);
         NbtUtil.setInteger(item, TorosamyHeadsAPI.TOROSAMY_HEAD_HASH_CODE_KEY, hashCode);
+
+        this.head = item;
     }
 
     public ItemStack getHead() {
@@ -77,11 +74,6 @@ public class MobHead {
     }
 
 
-
-    public boolean rollDrop() {
-        return rollDrop(0.0);
-    }
-
     public boolean rollDrop(double rate) {
         double chance = dropRate * (1.0D + rate);
 
@@ -98,5 +90,13 @@ public class MobHead {
 
     public boolean isVanillaEntity() {
         return VANILLA_ENTITY.contains(this.entityType);
+    }
+
+    public EntityType getEntityType() {
+        return entityType;
+    }
+
+    public String getTexture() {
+        return texture;
     }
 }

@@ -3,3 +3,4 @@ load-mob-message: "&b[服务器娘]&a插件 &eTorosamyHeads &a成功加载 &e%am
 catalog-title: "&8头颅图鉴"
 
 entity-type-not-found: "&b[服务器娘]&c尚未查询到对应的实体类型"
+mob-name-not-found: "&b[服务器娘]&c根据名称未查询到对应怪物配置"

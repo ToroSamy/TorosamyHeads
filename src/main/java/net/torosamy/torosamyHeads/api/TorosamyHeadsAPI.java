@@ -3,6 +3,7 @@ package net.torosamy.torosamyHeads.api;
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.config.ConfigFile;
 import net.torosamy.torosamyCore.item.meta.DisplayName;
+import net.torosamy.torosamyCore.item.meta.SkullData;
 import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyHeads.TorosamyHeads;
@@ -26,9 +27,7 @@ import org.bukkit.inventory.meta.SkullMeta;
 import java.util.*;
 
 public class TorosamyHeadsAPI {
-    private static final Map<EntityType, MobHead> HEAD_CONFIG = new HashMap<>();
-
-    private static final Map<String, MobHead> HEAD_CONFIG_BY_NAME = new HashMap<>();
+    private static final Map<String, MobHead> HEAD_CONFIG = new HashMap<>();
 
     public static final String TOROSAMY_HEAD_KEY = "TorosamyHead";
 
@@ -36,7 +35,6 @@ public class TorosamyHeadsAPI {
 
     public static void load() {
         HEAD_CONFIG.clear();
-        HEAD_CONFIG_BY_NAME.clear();
         DropFormula.clearWarnings();
         MenuHolder.clearMenus(Catalog.class);
 
@@ -72,19 +70,28 @@ public class TorosamyHeadsAPI {
             Catalog catalog = Catalog.get(HEAD_CONFIG.size());
             catalog.getInventory().addItem(head.getHead());
 
-            HEAD_CONFIG.put(entityType, head);
-            HEAD_CONFIG_BY_NAME.put(name, head);
+            HEAD_CONFIG.put(name, head);
         }
 
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component(ConfigUtil.langConfig.loadMobMessage.replace("%amount%", String.valueOf(HEAD_CONFIG.size()))));
     }
 
-    public static MobHead getMobHead(EntityType type) {
-        return HEAD_CONFIG.get(type);
+    public static List<MobHead> getMobHeads(String texture) {
+        return HEAD_CONFIG.values()
+                .stream()
+                .filter(it->it.getTexture().equals(texture))
+                .toList();
+    }
+
+    public static List<MobHead> getMobHeads(EntityType type) {
+        return HEAD_CONFIG.values()
+                .stream()
+                .filter(it->it.getEntityType() == type)
+                .toList();
     }
 
     public static MobHead getMobHead(String name) {
-        return HEAD_CONFIG_BY_NAME.get(name);
+        return HEAD_CONFIG.get(name);
     }
 
     public static String getHeadName(ItemStack itemStack) {
@@ -94,20 +101,10 @@ public class TorosamyHeadsAPI {
         return NbtUtil.getString(itemStack, TOROSAMY_HEAD_KEY);
     }
 
-    public static boolean isTorosamyHead(ItemStack itemStack) {
-        return getHeadName(itemStack) != null;
-    }
-
     public static ItemStack generatePlayerHead(Player player) {
         ItemStack itemStack = new ItemStack(Material.PLAYER_HEAD);
 
-        if (!(itemStack.getItemMeta() instanceof SkullMeta meta)) {
-            return null;
-        }
-
-        meta.setOwningPlayer(player);
-
-        itemStack.setItemMeta(meta);
+        SkullData.getInstance().setValue(itemStack, player);
 
         DisplayName.getInstance().setValue(null, itemStack, ConfigUtil.mainConfig.playerHeadName.replace("%entity%", player.getName()));
 
@@ -116,10 +113,7 @@ public class TorosamyHeadsAPI {
         return itemStack;
     }
 
-    public static List<String> getEntityNames() {
-        return HEAD_CONFIG.keySet()
-                .stream()
-                .map(Enum::name)
-                .toList();
+    public static List<String> getMobNames() {
+        return HEAD_CONFIG.keySet().stream().toList();
     }
 }
